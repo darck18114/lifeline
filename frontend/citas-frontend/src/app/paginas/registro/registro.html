@@ -1,0 +1,90 @@
+<section class="pantalla">
+  <div class="lado">
+    <span class="cruz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z"/></svg></span>
+    <h1>Lifeline Pass</h1>
+    <h2>Crea tu cuenta de paciente</h2>
+    <p>Con tu DNI podrás reservar citas con nuestros especialistas.</p>
+  </div>
+
+  <form class="caja" [formGroup]="form" (ngSubmit)="registrar()">
+    <h2>Registro</h2>
+    <app-alerta [texto]="error()" tipo="error" />
+    <app-alerta [texto]="ok()" />
+
+    <div class="campo">
+      <label for="dni">DNI</label>
+      <input id="dni" formControlName="dni" maxlength="8" />
+      @if (form.controls.dni.touched) {
+        @if (form.controls.dni.hasError('required')) {
+          <span class="error">El DNI es obligatorio</span>
+        }
+        @if (form.controls.dni.hasError('pattern')) {
+          <span class="error">El DNI debe tener 8 dígitos</span>
+        }
+      }
+    </div>
+    <div class="campo">
+      <label for="nombres">Nombres</label>
+      <input id="nombres" formControlName="nombres" />
+      @if (form.controls.nombres.touched) {
+        @if (form.controls.nombres.hasError('required')) {
+          <span class="error">Los nombres son obligatorios</span>
+        }
+      }
+    </div>
+    <div class="campo">
+      <label for="apellidos">Apellidos</label>
+      <input id="apellidos" formControlName="apellidos" />
+      @if (form.controls.apellidos.touched) {
+        @if (form.controls.apellidos.hasError('required')) {
+          <span class="error">Los apellidos son obligatorios</span>
+        }
+      }
+    </div>
+    <div class="campo">
+      <label for="fecha">Fecha de nacimiento</label>
+      <input id="fecha" type="date" formControlName="fechaNacimiento" />
+      @if (form.controls.fechaNacimiento.touched) {
+        @if (form.controls.fechaNacimiento.hasError('required')) {
+          <span class="error">La fecha de nacimiento es obligatoria</span>
+        }
+      }
+    </div>
+    <div class="campo">
+      <label for="telefono">Teléfono</label>
+      <input id="telefono" formControlName="telefono" maxlength="9" />
+      @if (form.controls.telefono.touched) {
+        @if (form.controls.telefono.hasError('pattern')) {
+          <span class="error">El teléfono debe tener 9 dígitos</span>
+        }
+      }
+    </div>
+    <div class="campo">
+      <label for="correo">Correo</label>
+      <input id="correo" type="email" formControlName="correo" />
+      @if (form.controls.correo.touched) {
+        @if (form.controls.correo.hasError('required')) {
+          <span class="error">El correo es obligatorio</span>
+        }
+        @if (form.controls.correo.hasError('email')) {
+          <span class="error">Escribe un correo válido</span>
+        }
+      }
+    </div>
+    <div class="campo">
+      <label for="password">Contraseña</label>
+      <input id="password" type="password" formControlName="password" />
+      @if (form.controls.password.touched) {
+        @if (form.controls.password.hasError('required')) {
+          <span class="error">La contraseña es obligatoria</span>
+        }
+        @if (form.controls.password.hasError('minlength')) {
+          <span class="error">Mínimo 8 caracteres</span>
+        }
+      }
+    </div>
+
+    <button class="btn" type="submit">Crear cuenta</button>
+    <p class="pie">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+  </form>
+</section>

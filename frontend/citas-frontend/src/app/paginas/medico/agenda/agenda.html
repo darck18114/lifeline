@@ -1,0 +1,37 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Mi agenda</h1>
+      <p>Citas de hoy ({{ hoy }}). Confirma, rechaza o completa las de tus pacientes.</p>
+    </div>
+    <a routerLink="/medico/historial">Ver historial de citas →</a>
+  </div>
+
+  <div class="grilla-datos">
+    <app-tarjeta-dato titulo="Citas de hoy" [valor]="deHoy().length" />
+    <app-tarjeta-dato titulo="Por confirmar" [valor]="porConfirmar()" />
+    <app-tarjeta-dato titulo="Atendidas" [valor]="atendidas()" />
+  </div>
+
+  <app-alerta [texto]="ok()" />
+  <app-alerta [texto]="error()" tipo="error" />
+
+  <app-tabla-citas [citas]="deHoy()" modo="MEDICO" (accion)="elegir($event)" />
+
+  @if (pendiente(); as a) {
+    <div class="fondo-modal">
+      <div class="modal formulario">
+        <h2>Completar {{ a.cita.codigo }}</h2>
+        <div class="campo">
+          <label for="obs">Observación (opcional)</label>
+          <textarea id="obs" rows="3" maxlength="300" [(ngModel)]="observacion"
+            placeholder="Ej. Volver en 1 mes para control"></textarea>
+        </div>
+        <div class="botones">
+          <button class="btn secundario" (click)="pendiente.set(null)">Cerrar</button>
+          <button class="btn" (click)="enviar(a, observacion)">Marcar como completada</button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

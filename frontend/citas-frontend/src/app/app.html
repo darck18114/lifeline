@@ -1,0 +1,12 @@
+<div class="app" [class.con-lateral]="esAdmin()">
+  @if (auth.logueado()) {
+    @if (esAdmin()) {
+      <app-sidebar />
+    } @else {
+      <app-navbar />
+    }
+  }
+  <main>
+    <router-outlet />
+  </main>
+</div>

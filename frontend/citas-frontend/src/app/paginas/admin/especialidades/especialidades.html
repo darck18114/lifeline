@@ -1,0 +1,56 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Especialidades</h1>
+      <p>Desactivar una especialidad bloquea las citas nuevas y conserva el historial. Eliminar solo funciona si nunca tuvo médicos.</p>
+    </div>
+  </div>
+
+  <app-alerta [texto]="ok()" />
+  <app-alerta [texto]="error()" tipo="error" />
+
+  <form class="tarjeta formulario dos form-nuevo" [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="campo">
+      <label for="nom">Nombre</label>
+      <input id="nom" formControlName="nombre" />
+      @if (form.controls.nombre.touched) {
+        @if (form.controls.nombre.hasError('required')) {
+          <span class="error">El nombre es obligatorio</span>
+        }
+        @if (form.controls.nombre.hasError('maxlength')) {
+          <span class="error">Máximo 100 caracteres</span>
+        }
+      }
+    </div>
+    <div class="campo">
+      <label for="des">Descripción</label>
+      <input id="des" formControlName="descripcion" />
+    </div>
+    <div class="completo acciones botones-fila">
+      <button class="btn" type="submit">{{ editando() ? 'Guardar cambios' : 'Agregar especialidad' }}</button>
+      @if (editando()) {
+        <button class="btn secundario" type="button" (click)="cancelar()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  <div class="tabla-caja">
+    <table>
+      <thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Estado</th><th></th></tr></thead>
+      <tbody>
+        @for (e of lista(); track e.idEspecialidad) {
+          <tr>
+            <td>{{ e.idEspecialidad }}</td>
+            <td><b>{{ e.nombre }}</b></td>
+            <td>{{ e.descripcion }}</td>
+            <td>{{ e.activo ? 'Activa' : 'Inactiva' }}</td>
+            <td class="acciones"><div class="botones">
+              <button class="btn chico secundario" (click)="editar(e)">Editar</button>
+              <button class="btn chico peligro" (click)="eliminar(e)">Eliminar</button>
+            </div></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Pacientes</h1>
+      <p>{{ pacientes().length }} pacientes registrados.</p>
+    </div>
+    <div class="campo ancho">
+      <input placeholder="Buscar por DNI o nombre..." [value]="texto()" (input)="texto.set($any($event.target).value)" />
+    </div>
+  </div>
+
+  <app-alerta [texto]="error()" tipo="error" />
+
+  <div class="tabla-caja">
+    <table>
+      <thead><tr><th>DNI</th><th>Nombre</th><th>Nacimiento</th><th>Teléfono</th><th>Correo</th></tr></thead>
+      <tbody>
+        @for (p of filtrados(); track p.dni) {
+          <tr>
+            <td><b>{{ p.dni }}</b></td>
+            <td>{{ p.nombres }} {{ p.apellidos }}</td>
+            <td>{{ p.fechaNacimiento }}</td>
+            <td>{{ p.telefono }}</td>
+            <td>{{ p.correo }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="vacio">No se encontraron pacientes.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

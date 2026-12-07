@@ -1,0 +1,157 @@
+$tinta: #14304d;
+$suave: #3d566f;
+$linea: #d6e4f0;
+$fondo: #f2f8fd;
+$papel: #ffffff;
+$primario: #2b78b8;
+$primario-oscuro: #1f5f96;
+$error: #c0392b;
+$radio: 16px;
+$sombra: 0 1px 2px rgba(43, 120, 184, 0.08), 0 6px 20px rgba(43, 120, 184, 0.08);
+
+h1,
+h2,
+h3 {
+  color: $tinta;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 16px 60px;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+
+  p {
+    margin: 0;
+    color: $suave;
+  }
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: $primario;
+  color: #fff;
+  transition: background 0.15s;
+
+  &:hover {
+    background: $primario-oscuro;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.secundario {
+    background: $papel;
+    color: $tinta;
+    border-color: $linea;
+
+    &:hover {
+      background: $fondo;
+    }
+  }
+
+  &.peligro {
+    background: $error;
+
+    &:hover {
+      background: #a93226;
+    }
+  }
+
+  &.chico {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+.tabla-caja {
+  overflow-x: auto;
+  background: $papel;
+  border: 1px solid $linea;
+  border-radius: $radio;
+  box-shadow: $sombra;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th,
+  td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid $linea;
+    white-space: nowrap;
+  }
+
+  th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $suave;
+    background: $fondo;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .btn {
+      min-width: 96px;
+      text-align: center;
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  table th:first-child,
+  table td:first-child,
+  table th:nth-child(4),
+  table td:nth-child(4) {
+    display: none;
+  }
+
+  table th,
+  table td {
+    padding: 10px 6px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    font-size: 0.82rem;
+  }
+
+  table th {
+    letter-spacing: 0;
+  }
+
+  table .botones .btn {
+    min-width: 0;
+  }
+}

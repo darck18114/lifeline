@@ -1,0 +1,59 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Citas</h1>
+      <p>Todas las citas de la clínica.</p>
+    </div>
+    <button class="btn" (click)="mostrarForm.set(!mostrarForm())">
+      {{ mostrarForm() ? 'Cerrar' : '+ Nueva cita (recepción)' }}
+    </button>
+  </div>
+
+  <app-alerta [texto]="ok()" />
+  <app-alerta [texto]="error()" tipo="error" />
+
+  @if (mostrarForm()) {
+    <form class="tarjeta formulario dos form-nuevo" [formGroup]="form" (ngSubmit)="registrar()">
+      <div class="campo">
+        <label for="dni">DNI del paciente</label>
+        <input id="dni" formControlName="dniPaciente" maxlength="8" />
+        @if (form.controls.dniPaciente.touched) {
+          @if (form.controls.dniPaciente.hasError('required')) {
+            <span class="error">El DNI es obligatorio</span>
+          }
+          @if (form.controls.dniPaciente.hasError('pattern')) {
+            <span class="error">El DNI debe tener 8 dígitos</span>
+          }
+        }
+      </div>
+      <div class="campo">
+        <label for="doc">Médico</label>
+        <select id="doc" formControlName="colegiaturaDoctor">
+          <option value="">-- Elegir --</option>
+          @for (d of doctores(); track d.colegiatura) {
+            <option [value]="d.colegiatura">{{ d.nombres }} {{ d.apellidos }} · {{ (d.especialidad?.nombre ?? 'Sin especialidad') }}</option>
+          }
+        </select>
+      </div>
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" type="date" formControlName="fecha" />
+        @if (form.controls.fecha.hasError('fechaPasada')) {
+          <span class="error">La fecha no puede ser anterior a hoy</span>
+        }
+      </div>
+      <div class="campo">
+        <label for="hora">Hora</label>
+        <input id="hora" type="time" formControlName="hora" />
+        <small>Debe coincidir con un turno del médico (según su duración de consulta).</small>
+      </div>
+      <div class="campo completo">
+        <label for="motivo">Motivo</label>
+        <input id="motivo" formControlName="motivo" />
+      </div>
+      <div class="completo"><button class="btn" type="submit">Registrar cita</button></div>
+    </form>
+  }
+
+  <app-tabla-citas [citas]="citas()" modo="ADMIN" [conPeriodo]="true" (accion)="cambiar($event)" />
+</section>

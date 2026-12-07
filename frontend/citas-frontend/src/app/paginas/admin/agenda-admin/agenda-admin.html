@@ -1,0 +1,21 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Agenda de hoy</h1>
+      <p>Citas de todos los médicos para hoy ({{ hoy }}).</p>
+    </div>
+    <a routerLink="/admin/citas">Ver todas las citas →</a>
+  </div>
+
+  <div class="grilla-datos">
+    <app-tarjeta-dato titulo="Citas de hoy" [valor]="deHoy().length" />
+    <app-tarjeta-dato titulo="Por confirmar" [valor]="porConfirmar()" />
+    <app-tarjeta-dato titulo="Confirmadas" [valor]="confirmadas()" />
+    <app-tarjeta-dato titulo="Atendidas" [valor]="atendidas()" />
+  </div>
+
+  <app-alerta [texto]="ok()" />
+  <app-alerta [texto]="error()" tipo="error" />
+
+  <app-tabla-citas [citas]="deHoy()" modo="ADMIN" (accion)="cambiar($event)" />
+</section>

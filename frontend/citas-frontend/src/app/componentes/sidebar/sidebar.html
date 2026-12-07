@@ -1,0 +1,30 @@
+<aside class="lateral">
+  <div class="cabecera">
+    <a class="marca" routerLink="/admin">
+      <span class="cruz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z"/></svg></span>
+      <span>Lifeline<b>Pass</b></span>
+    </a>
+    <button class="menu" (click)="alternar()">Menú</button>
+  </div>
+
+  <nav [class.abierto]="abierto()">
+    @for (g of grupos; track g.titulo) {
+      <p class="grupo">{{ g.titulo }}</p>
+      @for (e of g.enlaces; track e.ruta) {
+        <a
+          [routerLink]="e.ruta"
+          routerLinkActive="activo"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="abierto.set(false)">
+          {{ e.texto }}
+        </a>
+      }
+    }
+  </nav>
+
+  <div class="usuario" [class.abierto]="abierto()">
+    <span class="rol">{{ auth.rol() }}</span>
+    <span class="correo">{{ auth.sesion()?.correo }}</span>
+    <button class="salir" (click)="auth.logout()">Salir</button>
+  </div>
+</aside>

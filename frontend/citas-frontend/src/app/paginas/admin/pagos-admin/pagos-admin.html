@@ -1,0 +1,60 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Pagos y caja</h1>
+      <p>Los pagos en EFECTIVO quedan pendientes hasta confirmarlos aquí.</p>
+    </div>
+  </div>
+
+  <div class="buscador-caja">
+    <input
+      class="buscador"
+      type="search"
+      placeholder="Buscar por operación, cita, paciente, DNI o método..."
+      [value]="busqueda()"
+      (input)="escribir($event)" />
+  </div>
+
+  <div class="filtros">
+    @for (p of periodos; track p.valor) {
+      <button [class.activo]="periodo() === p.valor" (click)="filtrar(p.valor)">{{ p.texto }}</button>
+    }
+  </div>
+
+  <div class="grilla-datos">
+    <app-tarjeta-dato titulo="Cobrado" [valor]="(caja().cobrado ?? 0) | currency: 'PEN' : 'S/'" />
+    <app-tarjeta-dato titulo="Por cobrar" [valor]="(caja().porCobrar ?? 0) | currency: 'PEN' : 'S/'" />
+  </div>
+
+  <app-alerta [texto]="ok()" />
+  <app-alerta [texto]="error()" tipo="error" />
+
+  <div class="tabla-caja">
+    <table>
+      <thead>
+        <tr><th>Operación</th><th>Cita</th><th>Paciente</th><th>Método</th><th>Monto</th><th>Fecha</th><th>Estado</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (p of visibles(); track p.idPago) {
+          <tr>
+            <td>{{ p.numeroOperacion }}</td>
+            <td>{{ p.codigoCita }}</td>
+            <td>{{ p.paciente }}<br /><small>DNI {{ p.dniPaciente }}</small></td>
+            <td>{{ p.metodo }}</td>
+            <td>{{ p.monto | currency: 'PEN' : 'S/' }}</td>
+            <td>{{ p.fechaPago | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td><app-estado-badge [estado]="p.estado" /></td>
+            <td class="acciones"><div class="botones">
+              @if (p.estado === 'PENDIENTE') {
+                <button class="btn chico" (click)="cambiar(p, 'COMPLETADO')">Confirmar</button>
+                <button class="btn chico peligro" (click)="cambiar(p, 'RECHAZADO')">Rechazar</button>
+              }
+            </div></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="8" class="vacio">No hay pagos en este periodo.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

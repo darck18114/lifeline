@@ -1,0 +1,13 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Historial de citas</h1>
+      <p>Citas de días anteriores. Búscalas por paciente, DNI, código o motivo.</p>
+    </div>
+    <a routerLink="/medico">← Volver a mi agenda</a>
+  </div>
+
+  <app-alerta [texto]="error()" tipo="error" />
+
+  <app-tabla-citas [citas]="pasadas()" modo="MEDICO" [soloLectura]="true" />
+</section>

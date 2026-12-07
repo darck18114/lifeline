@@ -1,0 +1,40 @@
+<section class="contenedor angosto">
+  <h1>Mi perfil</h1>
+  <app-alerta [texto]="ok()" />
+  <app-alerta [texto]="error()" tipo="error" />
+  @if (doctor(); as d) {
+    <div class="tarjeta">
+      <h2>Dr(a). {{ d.nombres }} {{ d.apellidos }}</h2>
+      <p><b>Colegiatura (CMP):</b> {{ d.colegiatura }}</p>
+      <p><b>Especialidad:</b> {{ (d.especialidad?.nombre ?? 'Sin especialidad') }}</p>
+      <p><b>Teléfono:</b> {{ d.telefono }}</p>
+      <p><b>Correo:</b> {{ d.correo }}</p>
+      <small>Para cambiar tus datos personales comunícate con administración.</small>
+    </div>
+
+    <form class="tarjeta formulario dos form-perfil" [formGroup]="form" (ngSubmit)="guardar()">
+      <h2 class="completo">Mi consulta</h2>
+      <div class="campo">
+        <label for="dur">Duración (min)</label>
+        <select id="dur" formControlName="duracionMinutos">
+          <option [ngValue]="15">15 min</option>
+          <option [ngValue]="20">20 min</option>
+          <option [ngValue]="30">30 min</option>
+          <option [ngValue]="45">45 min</option>
+          <option [ngValue]="60">60 min</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="cos">Costo (S/)</label>
+        <input id="cos" type="number" formControlName="costo" />
+        @if (form.controls.costo.touched && form.controls.costo.invalid) {
+          <span class="error">El costo debe estar entre 1 y 5000</span>
+        }
+      </div>
+      <div class="completo">
+        <button class="btn" type="submit">Guardar</button>
+        <small> Solo cambia las citas nuevas; las ya reservadas conservan su costo.</small>
+      </div>
+    </form>
+  }
+</section>

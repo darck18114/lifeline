@@ -1,0 +1,67 @@
+$suave: #3d566f;
+$linea: #d6e4f0;
+$papel: #ffffff;
+$primario: #2b78b8;
+$primario-oscuro: #1f5f96;
+$primario-claro: #e8f3fb;
+
+.calendario {
+  max-width: 340px;
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.flecha {
+  border: 1px solid $linea;
+  background: $papel;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+
+  &.semana span {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $suave;
+  }
+}
+
+.dia {
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: $primario-claro;
+  color: $primario-oscuro;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    background: transparent;
+    color: $linea;
+    cursor: not-allowed;
+  }
+
+  &.elegido {
+    background: $primario;
+    color: #fff;
+  }
+}

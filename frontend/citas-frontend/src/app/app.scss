@@ -1,0 +1,15 @@
+$movil: 720px;
+
+.con-lateral {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  align-items: start;
+
+  @media (max-width: $movil) {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    min-width: 0;
+  }
+}

@@ -1,0 +1,111 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Mis citas</h1>
+      <p>Aquí ves el estado de tus citas, puedes cancelarlas o pagarlas.</p>
+    </div>
+  </div>
+
+  <app-alerta [texto]="ok()" />
+  <app-alerta [texto]="error()" tipo="error" />
+
+  @for (c of avisos(); track c.codigo) {
+    <div class="aviso-cita">
+      <div>
+        <b>Tu cita {{ c.codigo }} ya no está disponible.</b>
+        <p>
+          La cita del {{ c.fecha }} a las {{ c.hora.slice(0, 5) }} con Dr(a). {{ c.doctor.nombres }}
+          {{ c.doctor.apellidos }} fue {{ c.estado === 'RECHAZADA' ? 'rechazada' : 'cancelada' }} por {{ quien(c) }}.
+          @if (c.observacion) { Motivo: {{ c.observacion }}. }
+        </p>
+      </div>
+      <div class="botones-aviso">
+        <button class="btn chico" (click)="elegirOtro(c)">Elegir otro médico u horario</button>
+        <button class="btn chico secundario" (click)="cerrarAviso(c)">Entendido</button>
+      </div>
+    </div>
+  }
+
+  <div class="barra-filtros">
+    <input
+      class="buscador"
+      type="search"
+      placeholder="Buscar por código, médico, especialidad o motivo..."
+      [value]="busqueda()"
+      (input)="escribir($event)" />
+  </div>
+  <div class="filtros">
+    @for (v of vistas; track v.valor) {
+      <button [class.activo]="vista() === v.valor" (click)="vista.set(v.valor)">{{ v.texto }}</button>
+    }
+  </div>
+
+  <div class="tabla-caja">
+    <table>
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Médico</th>
+          <th>Motivo</th>
+          <th>Costo</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of visibles(); track c.codigo) {
+          <tr>
+            <td><b>{{ c.codigo }}</b></td>
+            <td>{{ c.fecha }}</td>
+            <td>{{ c.hora.slice(0, 5) }} – {{ c.horaFin.slice(0, 5) }}</td>
+            <td>{{ c.doctor.nombres }} {{ c.doctor.apellidos }}<br /><small>{{ c.doctor.especialidad?.nombre ?? 'Sin especialidad' }}</small></td>
+            <td>
+              {{ c.motivo }}
+              @if (c.observacion) { <br /><small>📝 {{ c.observacion }}</small> }
+            </td>
+            <td>S/ {{ c.costo ?? c.doctor.costo }}</td>
+            <td><app-estado-badge [estado]="c.estado" /></td>
+            <td class="acciones"><div class="botones">
+              @if (puedePagar(c)) {
+                <button class="btn chico" (click)="pagando.set(c)">Pagar</button>
+              }
+              @if (c.puedeCancelar) {
+                <button class="btn chico peligro" (click)="cancelar(c)">Cancelar</button>
+              } @else if (vive(c)) {
+                <small>Ya no se puede cancelar (límite: 2 h antes)</small>
+              }
+            </div></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="8" class="vacio">No hay citas con estos filtros.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (pagando(); as c) {
+    <div class="fondo-modal">
+      <div class="modal formulario">
+        <h2>Pagar {{ c.codigo }}</h2>
+        <p>Costo de la consulta: <b>S/ {{ c.costo ?? c.doctor.costo }}</b></p>
+        <div class="campo">
+          <label for="metodo">Método</label>
+          <select id="metodo" [(ngModel)]="metodo">
+            @for (m of metodos; track m) {
+              <option [value]="m">{{ m }}</option>
+            }
+          </select>
+        </div>
+        @if (metodo === 'EFECTIVO') {
+          <small>En efectivo el pago queda PENDIENTE hasta que lo confirmen en caja.</small>
+        }
+        <div class="botones">
+          <button class="btn secundario" (click)="pagando.set(null)">Cerrar</button>
+          <button class="btn" (click)="pagar()">Confirmar pago</button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,18 @@
+$ok: #2e7d4f;
+$error: #c0392b;
+
+.alerta {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  border-left: 4px solid $ok;
+  background: rgba($ok, 0.08);
+  color: $ok;
+
+  &.error {
+    border-color: $error;
+    background: rgba($error, 0.08);
+    color: $error;
+  }
+}

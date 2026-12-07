@@ -1,0 +1,9 @@
+<article class="doctor">
+  <div class="avatar">{{ iniciales() }}</div>
+  <div class="datos">
+    <h3>Dr(a). {{ doctor().nombres }} {{ doctor().apellidos }}</h3>
+    <span class="esp">{{ doctor().especialidad?.nombre ?? 'Sin especialidad' }}</span>
+    <small>CMP {{ doctor().colegiatura }} · S/ {{ doctor().costo }} · {{ doctor().duracionMinutos }} min</small>
+  </div>
+  <button class="btn" (click)="elegir.emit(doctor())">Reservar cita</button>
+</article>

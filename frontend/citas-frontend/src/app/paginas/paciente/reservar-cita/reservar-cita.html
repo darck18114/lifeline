@@ -1,0 +1,94 @@
+<section class="contenedor">
+  <a routerLink="/paciente" class="volver">← Volver a médicos</a>
+
+  @if (doctor(); as d) {
+    <div class="reserva">
+      <aside class="tarjeta">
+        <h2>Dr(a). {{ d.nombres }} {{ d.apellidos }}</h2>
+        <p class="esp">{{ d.especialidad?.nombre ?? 'Sin especialidad' }} · CMP {{ d.colegiatura }}</p>
+
+        <p class="precio">S/ {{ d.costo }} <small>· consulta de {{ d.duracionMinutos }} min</small></p>
+
+        <h3>Horario de atención</h3>
+        <ul class="horarios">
+          @for (h of horarios(); track h.idHorario) {
+            <li>
+              <b>{{ h.diaSemana }}</b>
+              <span>{{ h.horaInicio.slice(0, 5) }} – {{ h.horaFin.slice(0, 5) }}</span>
+            </li>
+          } @empty {
+            <li>Este médico aún no tiene horarios.</li>
+          }
+        </ul>
+      </aside>
+
+      <form class="tarjeta formulario" [formGroup]="form" (ngSubmit)="reservar()">
+        <h2>1. Elige el día</h2>
+        <app-calendario
+          [diasActivos]="diasActivos()"
+          [seleccionada]="form.controls.fecha.value ?? ''"
+          (elegir)="elegirFecha($event)" />
+
+        @if (form.controls.fecha.value) {
+          <h2>2. Elige la hora</h2>
+          <p class="fecha">{{ fechaTexto() }}</p>
+          @if (cargandoTurnos()) {
+            <p class="suave">Buscando horas libres...</p>
+          } @else if (falloTurnos()) {
+            <p class="suave">No se pudieron cargar las horas. Mira el aviso de abajo.</p>
+          } @else if (turnos().length === 0) {
+            <p class="suave">El médico no atiende ese día.</p>
+          } @else {
+            <p class="suave">
+              Atiende de {{ rangoDia() }}, citas de {{ doctor()!.duracionMinutos }} min.
+              @if (libres() === 0) {
+                Ya no quedan horas libres este día, prueba con otra fecha.
+              } @else {
+                Quedan {{ libres() }} horas libres.
+              }
+            </p>
+            <div class="turnos">
+              @for (t of turnos(); track t.hora) {
+                <button
+                  type="button"
+                  class="turno"
+                  [class]="'turno ' + t.estado.toLowerCase()"
+                  [class.elegido]="t.hora === form.controls.hora.value"
+                  [disabled]="!t.disponible"
+                  [attr.title]="titulo(t)"
+                  (click)="elegirHora(t)">
+                  {{ t.hora.slice(0, 5) }}
+                </button>
+              }
+            </div>
+            <ul class="leyenda">
+              <li><span class="punto libre"></span> Libre</li>
+              <li><span class="punto ocupado"></span> Ocupada</li>
+              <li><span class="punto pasado"></span> Ya pasó</li>
+              <li><span class="punto fuera_horario"></span> Fuera del horario</li>
+            </ul>
+          }
+        }
+
+        @if (form.controls.hora.value) {
+          <h2>3. Cuéntanos el motivo</h2>
+          <div class="campo">
+            <label for="motivo">Motivo de la consulta</label>
+            <textarea id="motivo" rows="3" formControlName="motivo" placeholder="Ej. Dolor de cabeza frecuente"></textarea>
+            @if (form.controls.motivo.touched) {
+              @if (form.controls.motivo.hasError('required')) {
+                <span class="error">El motivo es obligatorio</span>
+              }
+              @if (form.controls.motivo.hasError('maxlength')) {
+                <span class="error">Máximo 200 caracteres</span>
+              }
+            }
+          </div>
+          <div><button class="btn" type="submit">Reservar cita</button></div>
+        }
+
+        <app-alerta [texto]="error()" tipo="error" />
+      </form>
+    </div>
+  }
+</section>

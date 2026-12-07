@@ -1,0 +1,40 @@
+<section class="contenedor angosto">
+  <div class="encabezado">
+    <div>
+      <h1>Mi perfil</h1>
+      @if (paciente(); as p) {
+        <p>DNI {{ p.dni }} · {{ p.correo }}</p>
+      }
+    </div>
+  </div>
+
+  <app-alerta [texto]="ok()" />
+  <app-alerta [texto]="error()" tipo="error" />
+
+  <form class="tarjeta formulario dos" [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="campo">
+      <label for="nombres">Nombres</label>
+      <input id="nombres" formControlName="nombres" />
+    </div>
+    <div class="campo">
+      <label for="apellidos">Apellidos</label>
+      <input id="apellidos" formControlName="apellidos" />
+    </div>
+    <div class="campo">
+      <label for="fecha">Fecha de nacimiento</label>
+      <input id="fecha" type="date" formControlName="fechaNacimiento" />
+    </div>
+    <div class="campo">
+      <label for="telefono">Teléfono</label>
+      <input id="telefono" formControlName="telefono" maxlength="9" />
+      @if (form.controls.telefono.touched) {
+        @if (form.controls.telefono.hasError('pattern')) {
+          <span class="error">El teléfono debe tener 9 dígitos</span>
+        }
+      }
+    </div>
+    <div class="completo">
+      <button class="btn" type="submit">Guardar cambios</button>
+    </div>
+  </form>
+</section>

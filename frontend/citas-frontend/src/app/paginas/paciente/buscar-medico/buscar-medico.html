@@ -1,0 +1,28 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Buscar médico</h1>
+      <p>Elige una especialidad y reserva tu cita.</p>
+    </div>
+    <div class="campo ancho">
+      <input placeholder="Buscar por nombre..." [value]="texto()" (input)="texto.set($any($event.target).value)" />
+    </div>
+  </div>
+
+  <app-alerta [texto]="error()" tipo="error" />
+
+  <div class="filtros">
+    <button [class.activo]="elegida() === ''" (click)="cargarTodos()">Todas</button>
+    @for (e of especialidades(); track e.idEspecialidad) {
+      <button [class.activo]="elegida() === e.nombre" (click)="filtrar(e.nombre)">{{ e.nombre }}</button>
+    }
+  </div>
+
+  <div class="grilla-doctores">
+    @for (d of filtrados(); track d.colegiatura) {
+      <app-tarjeta-doctor [doctor]="d" (elegir)="reservar($event)" />
+    } @empty {
+      <p class="vacio">No hay médicos para mostrar.</p>
+    }
+  </div>
+</section>

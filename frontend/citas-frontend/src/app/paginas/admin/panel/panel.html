@@ -1,0 +1,51 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Panel del administrador</h1>
+      <p>Resumen general de la clínica.</p>
+    </div>
+  </div>
+
+  <app-alerta [texto]="error()" tipo="error" />
+
+  <div class="filtros">
+    @for (p of periodos; track p.valor) {
+      <button [class.activo]="periodo() === p.valor" (click)="filtrar(p.valor)">{{ p.texto }}</button>
+    }
+    <a routerLink="/admin/reportes">Ver reportes →</a>
+  </div>
+
+  <div class="grilla-datos">
+    <app-tarjeta-dato titulo="Citas del periodo" [valor]="delPeriodo().length" />
+    <app-tarjeta-dato titulo="Por confirmar" [valor]="pendientes().length" />
+    <app-tarjeta-dato titulo="Completadas" [valor]="completadas().length" />
+    <app-tarjeta-dato titulo="Médicos" [valor]="doctores().length" />
+    <app-tarjeta-dato titulo="Cobrado" [valor]="(caja().cobrado ?? 0) | currency: 'PEN' : 'S/'" />
+    <app-tarjeta-dato titulo="Por cobrar (caja)" [valor]="(caja().porCobrar ?? 0) | currency: 'PEN' : 'S/'" />
+  </div>
+
+  <div class="encabezado">
+    <h2>Últimas citas</h2>
+    <a routerLink="/admin/citas">Ver todas →</a>
+  </div>
+  <div class="tabla-caja">
+    <table>
+      <thead>
+        <tr><th>Código</th><th>Fecha</th><th>Paciente</th><th>Médico</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        @for (c of ultimas(); track c.codigo) {
+          <tr>
+            <td><b>{{ c.codigo }}</b></td>
+            <td>{{ c.fecha }} {{ c.hora.slice(0, 5) }}</td>
+            <td>{{ c.paciente.nombres }} {{ c.paciente.apellidos }}</td>
+            <td>{{ c.doctor.nombres }} {{ c.doctor.apellidos }}</td>
+            <td><app-estado-badge [estado]="c.estado" /></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="vacio">Sin citas.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

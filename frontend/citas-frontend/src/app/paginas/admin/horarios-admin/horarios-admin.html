@@ -1,0 +1,64 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Horarios de médicos</h1>
+      <p>Elige un médico para ver y agregar sus horarios (no se pueden cruzar).</p>
+    </div>
+  </div>
+
+  <app-alerta [texto]="ok()" />
+  <app-alerta [texto]="error()" tipo="error" />
+
+  <form class="tarjeta formulario dos form-nuevo" [formGroup]="form" (ngSubmit)="registrar()">
+    <div class="campo completo">
+      <label for="doc">Médico</label>
+      <select id="doc" formControlName="colegiatura" (change)="cargar()">
+        <option value="">-- Elegir --</option>
+        @for (d of doctores(); track d.colegiatura) {
+          <option [value]="d.colegiatura">{{ d.nombres }} {{ d.apellidos }} · {{ (d.especialidad?.nombre ?? 'Sin especialidad') }}</option>
+        }
+      </select>
+    </div>
+    <div class="campo">
+      <label for="dia">Día</label>
+      <select id="dia" formControlName="diaSemana">
+        @for (d of dias; track d) { <option [value]="d">{{ d }}</option> }
+      </select>
+    </div>
+    <div class="campo">
+      <label for="ini">Desde</label>
+      <input id="ini" type="time" formControlName="horaInicio" />
+    </div>
+    <div class="campo">
+      <label for="fin">Hasta</label>
+      <input id="fin" type="time" formControlName="horaFin" />
+      @if (form.hasError('horaFinMenor')) {
+        <span class="error">La hora de fin debe ser mayor que la de inicio</span>
+      }
+    </div>
+    <div class="campo al-final">
+      <button class="btn" type="submit" [disabled]="form.invalid">Agregar horario</button>
+    </div>
+  </form>
+
+  <div class="tabla-caja">
+    <table>
+      <thead><tr><th>Día</th><th>Desde</th><th>Hasta</th><th></th></tr></thead>
+      <tbody>
+        @for (h of horarios(); track h.idHorario) {
+          <tr>
+            <td><b>{{ h.diaSemana }}</b></td>
+            <td>{{ h.horaInicio.slice(0, 5) }}</td>
+            <td>{{ h.horaFin.slice(0, 5) }}</td>
+            <td class="acciones"><div class="botones">
+              <button class="btn chico secundario" (click)="desactivar(h)">Desactivar</button>
+              <button class="btn chico secundario" (click)="eliminar(h)">Eliminar</button>
+            </div></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4" class="vacio">Elige un médico o no tiene horarios activos.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,160 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Médicos</h1>
+      <p>Al registrar un médico también se crea su cuenta con rol MEDICO.</p>
+    </div>
+    <button class="btn" (click)="mostrarForm.set(!mostrarForm())">
+      {{ mostrarForm() ? 'Cerrar' : '+ Nuevo médico' }}
+    </button>
+  </div>
+
+  <app-alerta [texto]="ok()" />
+  <app-alerta [texto]="error()" tipo="error" />
+
+  @if (mostrarForm()) {
+    <form class="tarjeta formulario dos form-nuevo" [formGroup]="form" (ngSubmit)="registrar()">
+      <div class="campo">
+        <label for="cmp">Colegiatura (CMP)</label>
+        <input id="cmp" formControlName="colegiatura" maxlength="6" />
+        @if (form.controls.colegiatura.touched) {
+          @if (form.controls.colegiatura.hasError('required')) {
+            <span class="error">La colegiatura es obligatoria</span>
+          }
+          @if (form.controls.colegiatura.hasError('pattern')) {
+            <span class="error">De 4 a 6 números</span>
+          }
+        }
+      </div>
+      <div class="campo">
+        <label for="esp">Especialidad</label>
+        <select id="esp" formControlName="idEspecialidad">
+          <option [ngValue]="0">-- Elegir --</option>
+          @for (e of especialidades(); track e.idEspecialidad) {
+            <option [ngValue]="e.idEspecialidad">{{ e.nombre }}</option>
+          }
+        </select>
+        @if (form.controls.idEspecialidad.touched) {
+          @if (form.controls.idEspecialidad.hasError('min')) {
+            <span class="error">Elige una especialidad</span>
+          }
+        }
+      </div>
+      <div class="campo">
+        <label for="nom">Nombres</label>
+        <input id="nom" formControlName="nombres" />
+      </div>
+      <div class="campo">
+        <label for="ape">Apellidos</label>
+        <input id="ape" formControlName="apellidos" />
+      </div>
+      <div class="campo">
+        <label for="tel">Teléfono</label>
+        <input id="tel" formControlName="telefono" maxlength="9" />
+        @if (form.controls.telefono.touched) {
+          @if (form.controls.telefono.hasError('pattern')) {
+            <span class="error">El teléfono debe tener 9 dígitos</span>
+          }
+        }
+      </div>
+      <div class="campo">
+        <label for="dur">Duración de la consulta</label>
+        <select id="dur" formControlName="duracionMinutos">
+          <option [ngValue]="15">15 min</option>
+          <option [ngValue]="20">20 min</option>
+          <option [ngValue]="30">30 min</option>
+          <option [ngValue]="45">45 min</option>
+          <option [ngValue]="60">60 min</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="cos">Costo de la consulta (S/)</label>
+        <input id="cos" type="number" formControlName="costo" />
+        @if (form.controls.costo.touched) {
+          @if (form.controls.costo.invalid) {
+            <span class="error">El costo debe estar entre 1 y 5000</span>
+          }
+        }
+      </div>
+      <div class="campo">
+        <label for="cor">Correo de la cuenta</label>
+        <input id="cor" type="email" formControlName="correo" />
+        @if (form.controls.correo.touched) {
+          @if (form.controls.correo.hasError('required')) {
+            <span class="error">El correo es obligatorio</span>
+          }
+          @if (form.controls.correo.hasError('email')) {
+            <span class="error">Escribe un correo válido</span>
+          }
+        }
+      </div>
+      <div class="campo">
+        <label for="pas">Contraseña inicial</label>
+        <input id="pas" type="password" formControlName="password" />
+        @if (form.controls.password.touched) {
+          @if (form.controls.password.hasError('required')) {
+            <span class="error">La contraseña es obligatoria</span>
+          }
+          @if (form.controls.password.hasError('minlength')) {
+            <span class="error">Mínimo 6 caracteres</span>
+          }
+        }
+      </div>
+      <div class="completo"><button class="btn" type="submit">Registrar médico</button></div>
+    </form>
+  }
+
+  <div class="tabla-caja">
+    <table>
+      <thead>
+        <tr><th>CMP</th><th>Nombre</th><th>Especialidad</th><th>Teléfono</th><th>Consulta</th><th>Correo</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (d of doctores(); track d.colegiatura) {
+          <tr>
+            <td><b>{{ d.colegiatura }}</b></td>
+            <td>{{ d.nombres }} {{ d.apellidos }}</td>
+            <td>{{ (d.especialidad?.nombre ?? 'Sin especialidad') }}</td>
+            <td>{{ d.telefono }}</td>
+            <td>S/ {{ d.costo }} · {{ d.duracionMinutos }} min</td>
+            <td>{{ d.correo }}</td>
+            <td class="acciones"><div class="botones">
+              <button class="btn chico secundario" (click)="editarConsulta(d)">Consulta</button>
+              <button class="btn chico secundario" (click)="verHorarios(d)">Horarios</button>
+            </div></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (editando(); as d) {
+    <div class="fondo-modal">
+      <form class="modal formulario" [formGroup]="formConsulta" (ngSubmit)="guardarConsulta()">
+        <h2>Consulta de Dr(a). {{ d.apellidos }}</h2>
+        <div class="campo">
+          <label for="dur2">Duración (min)</label>
+          <select id="dur2" formControlName="duracionMinutos">
+            <option [ngValue]="15">15 min</option>
+            <option [ngValue]="20">20 min</option>
+            <option [ngValue]="30">30 min</option>
+            <option [ngValue]="45">45 min</option>
+            <option [ngValue]="60">60 min</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="cos2">Costo (S/)</label>
+          <input id="cos2" type="number" formControlName="costo" />
+          @if (formConsulta.controls.costo.touched && formConsulta.controls.costo.invalid) {
+            <span class="error">El costo debe estar entre 1 y 5000</span>
+          }
+        </div>
+        <small>Las citas que ya están reservadas conservan su costo.</small>
+        <div class="botones">
+          <button class="btn secundario" type="button" (click)="editando.set(null)">Cerrar</button>
+          <button class="btn" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  }
+</section>

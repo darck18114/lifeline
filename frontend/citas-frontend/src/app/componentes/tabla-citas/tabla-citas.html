@@ -1,0 +1,71 @@
+<div class="barra-filtros">
+  <input
+    class="buscador"
+    type="search"
+    placeholder="Buscar por código, paciente, DNI, médico o motivo..."
+    [value]="busqueda()"
+    (input)="escribir($event)" />
+</div>
+
+@if (conPeriodo()) {
+  <div class="filtros">
+    @for (p of periodos; track p.valor) {
+      <button [class.activo]="periodo() === p.valor" (click)="periodo.set(p.valor)">{{ p.texto }}</button>
+    }
+  </div>
+}
+
+<div class="filtros">
+  @for (e of estados; track e) {
+    <button [class.activo]="filtro() === e" (click)="filtro.set(e)">{{ e }}</button>
+  }
+</div>
+
+<div class="tabla-caja">
+  <table>
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Paciente</th>
+        @if (modo() === 'ADMIN') { <th>Médico</th> }
+        <th>Motivo</th>
+        <th>Estado</th>
+        @if (!soloLectura()) { <th>Acciones</th> }
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of visibles(); track c.codigo) {
+        <tr>
+          <td><b>{{ c.codigo }}</b></td>
+          <td>{{ c.fecha }}</td>
+          <td>{{ c.hora.slice(0, 5) }} – {{ c.horaFin.slice(0, 5) }}</td>
+          <td>{{ c.paciente.nombres }} {{ c.paciente.apellidos }}<br /><small>DNI {{ c.paciente.dni }}</small></td>
+          @if (modo() === 'ADMIN') {
+            <td>{{ c.doctor.nombres }} {{ c.doctor.apellidos }}</td>
+          }
+          <td>
+            {{ c.motivo }}
+            @if (c.observacion) { <br /><small>📝 {{ c.observacion }}</small> }
+          </td>
+          <td><app-estado-badge [estado]="c.estado" /></td>
+          @if (!soloLectura()) {
+            <td class="acciones"><div class="botones">
+              @for (op of opciones(c); track op) {
+                <button
+                  class="btn chico"
+                  [class.peligro]="op === 'RECHAZADA' || op === 'CANCELADA'"
+                  (click)="accion.emit({ cita: c, estado: op })">
+                  {{ etiqueta(op) }}
+                </button>
+              }
+            </div></td>
+          }
+        </tr>
+      } @empty {
+        <tr><td colspan="8" class="vacio">No hay citas con estos filtros.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

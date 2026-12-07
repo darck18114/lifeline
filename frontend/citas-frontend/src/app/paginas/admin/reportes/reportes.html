@@ -1,0 +1,92 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Reportes</h1>
+      <p>Citas e ingresos de la clínica por periodo.</p>
+    </div>
+  </div>
+
+  <div class="filtros">
+    @for (p of periodos; track p.valor) {
+      <button [class.activo]="periodo() === p.valor" (click)="filtrar(p.valor)">{{ p.texto }}</button>
+    }
+  </div>
+
+  <app-alerta [texto]="error()" tipo="error" />
+
+  @if (reporte(); as r) {
+    <div class="grilla-datos">
+      <app-tarjeta-dato titulo="Citas" [valor]="r.totalCitas" />
+      <app-tarjeta-dato titulo="Cobrado" [valor]="r.cobrado | currency: 'PEN' : 'S/'" />
+      <app-tarjeta-dato titulo="Por cobrar" [valor]="r.porCobrar | currency: 'PEN' : 'S/'" />
+    </div>
+
+    <div class="bloques">
+      <article class="tarjeta">
+        <h2>Citas por estado</h2>
+        @for (i of r.porEstado; track i.nombre) {
+          <div class="fila">
+            <span>{{ i.nombre }}</span>
+            <div class="barra"><div [style.width.%]="ancho(i, r.porEstado)"></div></div>
+            <b>{{ i.cantidad }}</b>
+          </div>
+        } @empty {
+          <p class="vacio">Sin datos en este periodo.</p>
+        }
+      </article>
+
+      <article class="tarjeta">
+        <h2>Citas por especialidad</h2>
+        @for (i of r.porEspecialidad; track i.nombre) {
+          <div class="fila">
+            <span>{{ i.nombre }}</span>
+            <div class="barra"><div [style.width.%]="ancho(i, r.porEspecialidad)"></div></div>
+            <b>{{ i.cantidad }}</b>
+          </div>
+        } @empty {
+          <p class="vacio">Sin datos en este periodo.</p>
+        }
+      </article>
+
+      <article class="tarjeta">
+        <h2>Citas por médico</h2>
+        <div class="tabla-caja">
+          <table>
+            <thead><tr><th>Médico</th><th>Citas</th><th>Atendido (S/)</th></tr></thead>
+            <tbody>
+              @for (i of r.porMedico; track i.nombre) {
+                <tr>
+                  <td>{{ i.nombre }}</td>
+                  <td>{{ i.cantidad }}</td>
+                  <td>{{ i.monto | currency: 'PEN' : 'S/' }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="3" class="vacio">Sin datos en este periodo.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <h2>Pagos cobrados por método</h2>
+        <div class="tabla-caja">
+          <table>
+            <thead><tr><th>Método</th><th>Pagos</th><th>Total</th></tr></thead>
+            <tbody>
+              @for (i of r.porMetodo; track i.nombre) {
+                <tr>
+                  <td>{{ i.nombre }}</td>
+                  <td>{{ i.cantidad }}</td>
+                  <td>{{ i.monto | currency: 'PEN' : 'S/' }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="3" class="vacio">Sin pagos cobrados en este periodo.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  }
+</section>

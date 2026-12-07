@@ -1,0 +1,30 @@
+<div class="calendario">
+  <div class="cabecera">
+    <button type="button" class="flecha" [disabled]="!puedeRetroceder()" (click)="anterior()" aria-label="Mes anterior">‹</button>
+    <b>{{ titulo() }}</b>
+    <button type="button" class="flecha" (click)="siguiente()" aria-label="Mes siguiente">›</button>
+  </div>
+
+  <div class="dias semana">
+    @for (s of semana; track $index) {
+      <span>{{ s }}</span>
+    }
+  </div>
+
+  <div class="dias">
+    @for (c of celdas(); track $index) {
+      @if (c) {
+        <button
+          type="button"
+          class="dia"
+          [class.elegido]="c.fecha === seleccionada()"
+          [disabled]="!c.habilitado"
+          (click)="pulsar(c)">
+          {{ c.dia }}
+        </button>
+      } @else {
+        <span></span>
+      }
+    }
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <div>
+      <h1>Cuentas de usuario</h1>
+      <p>Activa o desactiva el acceso al sistema. Eliminar solo funciona con cuentas sin citas; si tienen historial, desactívalas. Puedes desactivar tu propia cuenta (se cierra tu sesión), pero no eliminarla.</p>
+    </div>
+  </div>
+
+  <app-alerta [texto]="ok()" />
+  <app-alerta [texto]="error()" tipo="error" />
+
+  <div class="tabla-caja">
+    <table>
+      <thead><tr><th>ID</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
+      <tbody>
+        @for (u of usuarios(); track u.idUsuario) {
+          <tr>
+            <td>{{ u.idUsuario }}</td>
+            <td>{{ u.correo }}</td>
+            <td>{{ u.rol }}</td>
+            <td>{{ u.activo ? 'Activa' : 'Desactivada' }}</td>
+            <td class="acciones"><div class="botones">
+              <button
+                class="btn chico"
+                [class.peligro]="u.activo"
+                [disabled]="ultimoAdmin(u)"
+                [attr.title]="ultimoAdmin(u) ? 'Eres el único administrador activo' : null"
+                (click)="cambiar(u)">
+                {{ u.activo ? 'Desactivar' : 'Activar' }}
+              </button>
+              @if (!esMia(u)) {
+                <button class="btn chico peligro" (click)="eliminar(u)">Eliminar</button>
+              }
+            </div></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

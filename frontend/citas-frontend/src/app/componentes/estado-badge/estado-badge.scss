@@ -1,0 +1,63 @@
+$suave: #3d566f;
+$ok: #2e7d4f;
+$aviso: #b7791f;
+$error: #c0392b;
+$info: #2b6cb0;
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: $suave;
+  background: rgba($suave, 0.12);
+}
+
+.pendiente {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: $aviso;
+  background: rgba($aviso, 0.12);
+}
+
+.confirmada,
+.completado {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: $ok;
+  background: rgba($ok, 0.12);
+}
+
+.completada {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: $info;
+  background: rgba($info, 0.12);
+}
+
+.rechazada,
+.rechazado,
+.cancelada {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: $error;
+  background: rgba($error, 0.12);
+}

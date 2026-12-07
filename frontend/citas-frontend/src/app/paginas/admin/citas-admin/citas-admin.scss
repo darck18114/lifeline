@@ -1,0 +1,153 @@
+$tinta: #14304d;
+$suave: #3d566f;
+$linea: #d6e4f0;
+$fondo: #f2f8fd;
+$papel: #ffffff;
+$primario: #2b78b8;
+$primario-oscuro: #1f5f96;
+$error: #c0392b;
+$radio: 16px;
+$sombra: 0 1px 2px rgba(43, 120, 184, 0.08), 0 6px 20px rgba(43, 120, 184, 0.08);
+$movil: 720px;
+
+h1,
+h2,
+h3 {
+  color: $tinta;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 16px 60px;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+
+  p {
+    margin: 0;
+    color: $suave;
+  }
+}
+
+.tarjeta {
+  background: $papel;
+  border: 1px solid $linea;
+  border-radius: $radio;
+  box-shadow: $sombra;
+  padding: 20px;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: $primario;
+  color: #fff;
+  transition: background 0.15s;
+
+  &:hover {
+    background: $primario-oscuro;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.secundario {
+    background: $papel;
+    color: $tinta;
+    border-color: $linea;
+
+    &:hover {
+      background: $fondo;
+    }
+  }
+
+  &.peligro {
+    background: $error;
+
+    &:hover {
+      background: #a93226;
+    }
+  }
+
+  &.chico {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+.formulario {
+  display: grid;
+  gap: 14px;
+
+  &.dos {
+    grid-template-columns: 1fr 1fr;
+
+    @media (max-width: $movil) {
+      grid-template-columns: 1fr;
+    }
+
+    .completo {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: $tinta;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    padding: 9px 12px;
+    border: 1px solid $linea;
+    border-radius: 8px;
+    background: $papel;
+    color: $tinta;
+
+    &:focus {
+      outline: 2px solid rgba($primario, 0.35);
+      border-color: $primario;
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: $error;
+    }
+  }
+
+  .error {
+    color: $error;
+    font-size: 0.78rem;
+  }
+}
+
+.form-nuevo {
+  margin-bottom: 20px;
+}
